@@ -7,7 +7,7 @@ A desktop math workbench for Linux, built on SymPy and GTK 3. Made by **Onusondh
 Open a terminal, paste this one command and press Enter:
 
 ```bash
-(curl -fsSL https://raw.githubusercontent.com/onusondhan-bangladesh/sympy-studio/main/install.sh || wget -qO- https://raw.githubusercontent.com/onusondhan-bangladesh/sympy-studio/main/install.sh) | bash
+(curl -fsSL https://raw.githubusercontent.com/onusondhan-bangladesh/sympy-studio/main/install.sh || wget -nv -O- https://raw.githubusercontent.com/onusondhan-bangladesh/sympy-studio/main/install.sh) | bash
 ```
 
 Type your password if asked (nothing shows while typing). Wait for `DONE`, then open **SymPy Studio** from the desktop icon or the applications menu.
@@ -35,7 +35,13 @@ Not supported: `for`/`block` programming, `load()`, `desolve`.
 
 ## Uninstall
 
-`bash uninstall.sh`
+Paste this one command in the terminal (in the same Linux/Debian where you installed). It needs no download and no internet:
+
+```bash
+D=$(xdg-user-dir DESKTOP 2>/dev/null); rm -rf "$HOME/.local/share/sympy-studio" "$HOME/.local/bin/sympy-studio" "$HOME/.local/share/icons/sympy-studio.svg" "$HOME/.local/share/applications/sympy-studio.desktop" "${D:-$HOME/Desktop}/SymPy Studio.desktop" "$HOME/Desktop/SymPy Studio.desktop"; echo "SymPy Studio removed."
+```
+
+When it prints `SymPy Studio removed.` the app, the menu entry and the desktop icon are gone. Your system packages (python3, sympy, GTK) stay installed.
 
 ## Support
 
