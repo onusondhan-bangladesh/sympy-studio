@@ -131,13 +131,14 @@ class Studio(ui.Studio):
                     "!del": self.delete_cell, "!stop": self.stop_run}[t]()
         here = self.cur.text().strip().rstrip(";$") if not self.cur.results else ""
         fields = re.findall(r"\{([^=}]+)=([^}]*)\}", t)
+        have_ans = self.engine.ns.get("ans") is not None   # "%" means the last result; with none, start from an example
         if fields:
             d = Gtk.Dialog(title=name, transient_for=self, modal=True)
             d.add_buttons("Cancel", Gtk.ResponseType.CANCEL, "OK", Gtk.ResponseType.OK)
             d.set_default_response(Gtk.ResponseType.OK)
             g, boxes = Gtk.Grid(row_spacing=6, column_spacing=10, margin=12), []
             for i, (label, value) in enumerate(fields):
-                e = Gtk.Entry(text=here if value == "%" and here else value, width_chars=28, activates_default=True)
+                e = Gtk.Entry(text=(here or ("%" if have_ans else "x^2")) if value == "%" else value, width_chars=28, activates_default=True)
                 g.attach(Gtk.Label(label=label, xalign=0), 0, i, 1, 1)
                 g.attach(e, 1, i, 1, 1)
                 boxes.append(e)
@@ -855,6 +856,9 @@ class Engine(object):
             res.in_img = img
         except Exception:
             res.in_img = None
+            if os.environ.get("SS_DEBUG"):      # run  SS_DEBUG=1 sympy-studio  to see why no integral sign appeared
+                import traceback
+                traceback.print_exc()
 
     def preload_mpl(self):
         try:

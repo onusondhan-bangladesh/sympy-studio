@@ -655,6 +655,9 @@ class Engine(object):
             res.in_img = img
         except Exception:
             res.in_img = None
+            if os.environ.get("SS_DEBUG"):      # run  SS_DEBUG=1 sympy-studio  to see why no integral sign appeared
+                import traceback
+                traceback.print_exc()
 
     def preload_mpl(self):
         try:
